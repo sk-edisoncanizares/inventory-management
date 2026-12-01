@@ -6,6 +6,7 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -106,6 +107,10 @@ export default {
     title: 'Orders',
     description: 'View and manage customer orders',
     allOrders: 'All Orders',
+    submittedOrders: 'Submitted Orders',
+    noSubmittedOrders: 'No restocking orders have been submitted yet',
+    submittedLoadFailed: 'Failed to load submitted orders',
+    leadTimeDays: 'Lead Time (days)',
     totalOrders: 'Total Orders',
     totalRevenue: 'Total Revenue',
     avgOrderValue: 'Avg Order Value',
@@ -202,11 +207,42 @@ export default {
   status: {
     delivered: 'Delivered',
     shipped: 'Shipped',
+    submitted: 'Submitted',
     processing: 'Processing',
     backordered: 'Backordered',
     inStock: 'In Stock',
     lowStock: 'Low Stock',
     adequate: 'Adequate'
+  },
+
+  restocking: {
+    title: 'Restocking',
+    description: 'Set a budget and order recommended stock based on demand forecasts',
+    budget: 'Budget',
+    budgetHint: 'Items are ranked by shortfall and filled until the budget is used',
+    recommendedSpend: 'Recommended Spend',
+    remaining: 'Remaining Budget',
+    leadTime: 'Est. Lead Time',
+    days: '{count} days',
+    recommendations: 'Recommended Items',
+    placeOrder: 'Place Order',
+    placing: 'Placing order...',
+    updating: 'Updating recommendations...',
+    noItems: 'No items fit within this budget. Increase the budget to see recommendations.',
+    loadFailed: 'Failed to load recommendations',
+    orderFailed: 'Failed to place order',
+    orderSuccess: 'Order {orderNumber} submitted. Expected delivery: {date}.',
+    table: {
+      sku: 'SKU',
+      name: 'Item',
+      category: 'Category',
+      stock: 'Current Stock',
+      forecast: 'Forecast',
+      quantity: 'Order Qty',
+      unitCost: 'Unit Cost',
+      lineCost: 'Line Cost',
+      leadTime: 'Lead Time'
+    }
   },
 
   // Trends

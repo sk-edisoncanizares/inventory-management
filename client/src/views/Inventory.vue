@@ -1,7 +1,6 @@
 <template>
   <div class="inventory">
     <div class="page-header">
-      <h2>{{ t('inventory.title') }}</h2>
       <p>{{ t('inventory.description') }}</p>
     </div>
 
@@ -19,7 +18,7 @@
               v-model="searchQuery"
               type="text"
               :placeholder="t('inventory.searchPlaceholder')"
-              class="search-input"
+              class="form-control search-input"
             />
             <button
               v-if="searchQuery"
@@ -34,7 +33,7 @@
           </div>
         </div>
         <div class="table-container">
-          <table>
+          <table class="inventory-table">
             <thead>
               <tr>
                 <th>{{ t('inventory.table.sku') }}</th>
@@ -225,91 +224,63 @@ export default {
 </script>
 
 <style scoped>
-.page-header {
-  margin-bottom: 1.5rem;
-}
-
-.page-header h2 {
-  margin-bottom: 0.25rem;
-}
-
-.page-header p {
-  color: #64748b;
-  font-size: 0.875rem;
-}
-
+/* Title, spacing and header row come from the global .card-header / .card-title;
+   only wrapping is added here so the search box drops below the title on small screens. */
 .card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.card-title {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #0f172a;
-  margin: 0;
+  gap: var(--space-4);
+  flex-wrap: wrap;
 }
 
 .search-box {
   position: relative;
   display: flex;
   align-items: center;
-  min-width: 300px;
+  width: 300px;
+  max-width: 100%;
 }
 
 .search-icon {
   position: absolute;
-  left: 0.75rem;
+  left: var(--space-3);
   width: 18px;
   height: 18px;
-  color: #94a3b8;
+  color: var(--color-text-muted);
   pointer-events: none;
 }
 
+/* Extra horizontal padding leaves room for the search icon and the clear button */
 .search-input {
   width: 100%;
-  padding: 0.5rem 2.5rem 0.5rem 2.5rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 0.875rem;
-  color: #0f172a;
-  background: #f8fafc;
-  transition: all 0.2s;
+  padding: 0 var(--space-10);
+  background: var(--color-bg);
 }
 
 .search-input:focus {
-  outline: none;
-  border-color: #3b82f6;
-  background: white;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: var(--color-surface);
 }
 
 .search-input::placeholder {
-  color: #94a3b8;
+  color: var(--color-text-muted);
 }
 
 .clear-search {
   position: absolute;
-  right: 0.5rem;
+  right: var(--space-2);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.25rem;
+  padding: var(--space-1);
   background: transparent;
   border: none;
-  border-radius: 4px;
-  color: #94a3b8;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background var(--transition), color var(--transition);
 }
 
 .clear-search:hover {
-  background: #e2e8f0;
-  color: #64748b;
+  background: var(--color-border);
+  color: var(--color-text-body);
 }
 
 .clear-search svg {
@@ -317,23 +288,33 @@ export default {
   height: 18px;
 }
 
-.loading,
-.error {
-  padding: 2rem;
-  text-align: center;
-  color: #64748b;
+.inventory-table {
+  min-width: 960px;
 }
 
-.error {
-  color: #ef4444;
+.inventory-table th,
+.inventory-table td {
+  padding: var(--space-3) var(--space-4);
+  white-space: nowrap;
+}
+
+/* Numeric columns: on hand, reorder point, unit cost, total value */
+.inventory-table th:nth-child(n+4):nth-child(-n+7),
+.inventory-table td:nth-child(n+4):nth-child(-n+7) {
+  text-align: right;
 }
 
 .clickable-row {
   cursor: pointer;
-  transition: background-color 0.15s ease;
 }
 
-.clickable-row:hover {
-  background: #eff6ff !important;
+.inventory-table tbody tr.clickable-row:hover {
+  background: var(--color-accent-soft);
+}
+
+@media (max-width: 900px) {
+  .search-box {
+    width: 100%;
+  }
 }
 </style>

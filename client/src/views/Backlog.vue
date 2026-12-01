@@ -1,7 +1,6 @@
 <template>
   <div class="backlog">
     <div class="page-header">
-      <h2>Backlog Management</h2>
       <p>Track and resolve inventory shortages</p>
     </div>
 
@@ -31,13 +30,11 @@
         <div class="card-header">
           <h3 class="card-title">Backlog Items</h3>
         </div>
-        <div v-if="backlogItems.length === 0" style="padding: 3rem; text-align: center;">
-          <p style="font-size: 1.125rem; color: #10b981; font-weight: 600;">
-            ✓ No backlog items - all orders can be fulfilled!
-          </p>
+        <div v-if="backlogItems.length === 0" class="empty-state">
+          No backlog items - all orders can be fulfilled!
         </div>
         <div v-else class="table-container">
-          <table>
+          <table class="backlog-table">
             <thead>
               <tr>
                 <th>Order ID</th>
@@ -63,7 +60,7 @@
                   </span>
                 </td>
                 <td>
-                  <span :style="{ color: item.days_delayed > 7 ? '#ef4444' : '#f59e0b' }">
+                  <span :class="item.days_delayed > 7 ? 'delay-severe' : 'delay-moderate'">
                     {{ item.days_delayed }} days
                   </span>
                 </td>
@@ -150,3 +147,36 @@ export default {
   }
 }
 </script>
+
+<style scoped>
+.backlog-table {
+  min-width: 800px;
+}
+
+.backlog-table th,
+.backlog-table td {
+  padding: var(--space-3) var(--space-4);
+  white-space: nowrap;
+}
+
+/* Numeric columns: quantity needed, quantity available, days delayed */
+.backlog-table th:nth-child(4),
+.backlog-table td:nth-child(4),
+.backlog-table th:nth-child(5),
+.backlog-table td:nth-child(5),
+.backlog-table th:nth-child(7),
+.backlog-table td:nth-child(7) {
+  text-align: right;
+}
+
+/* Meaning-only colors: more than 7 days late is severe (danger), otherwise a warning */
+.delay-severe {
+  color: var(--color-danger);
+  font-weight: var(--weight-medium);
+}
+
+.delay-moderate {
+  color: var(--color-warning);
+  font-weight: var(--weight-medium);
+}
+</style>
