@@ -1,7 +1,6 @@
 <template>
   <div class="reports">
     <div class="page-header">
-      <h2>Performance Reports</h2>
       <p>View quarterly performance metrics and monthly trends</p>
     </div>
 
@@ -317,55 +316,41 @@ export default {
 </script>
 
 <style scoped>
+/*
+ * Visual-only restyle: .card, .card-header, .card-title, .table-container, table styles,
+ * .stat-card, .stats-grid, .badge, .loading and .error come from App.vue globals.
+ */
 .reports {
-  padding: 0;
+  min-width: 0;
 }
 
-.card {
-  background: white;
-  border-radius: 12px;
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+/* Numeric columns (everything after the label column) right-aligned, CSS only */
+.reports-table th:not(:first-child),
+.reports-table td:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
 }
 
-.card-header {
-  margin-bottom: 1.5rem;
-}
-
-.card-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #0f172a;
-  margin: 0;
-}
-
-.reports-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.reports-table th {
-  background: #f8fafc;
-  padding: 0.75rem;
-  text-align: left;
-  font-weight: 600;
-  color: #64748b;
-  border-bottom: 2px solid #e2e8f0;
+.reports-table td strong {
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
 }
 
 .reports-table td {
-  padding: 0.75rem;
-  border-bottom: 1px solid #e2e8f0;
+  padding: var(--space-3) var(--space-4);
 }
 
-.reports-table tr:hover {
-  background: #f8fafc;
+.reports-table th {
+  padding: var(--space-3) var(--space-4);
 }
 
+/* Chart: scrolls inside the card rather than widening the page */
 .chart-container {
-  padding: 2rem 1rem;
+  /* Horizontal padding keeps the rotated first/last month labels inside the overflow-x clip box */
+  padding: var(--space-4) var(--space-6) var(--space-6);
   min-height: 300px;
+  min-width: 0;
+  overflow-x: auto;
 }
 
 .bar-chart {
@@ -373,7 +358,8 @@ export default {
   align-items: flex-end;
   justify-content: space-around;
   height: 250px;
-  gap: 0.5rem;
+  gap: var(--space-2);
+  min-width: 0;
 }
 
 .bar-wrapper {
@@ -381,6 +367,7 @@ export default {
   flex-direction: column;
   align-items: center;
   flex: 1;
+  min-width: 0;
   max-width: 80px;
 }
 
@@ -393,96 +380,55 @@ export default {
 
 .bar {
   width: 100%;
-  background: linear-gradient(to top, #3b82f6, #60a5fa);
+  background: var(--color-accent);
   border-radius: 4px 4px 0 0;
-  transition: all 0.3s;
+  transition: background var(--transition);
   cursor: pointer;
 }
 
 .bar:hover {
-  background: linear-gradient(to top, #2563eb, #3b82f6);
+  background: var(--color-accent-hover);
 }
 
 .bar-label {
-  margin-top: 0.5rem;
-  font-size: 0.75rem;
-  color: #64748b;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
   text-align: center;
+  /* Rotated labels avoid overlap with 12 narrow bars */
   transform: rotate(-45deg);
   white-space: nowrap;
-  margin-top: 1.5rem;
+  margin-top: var(--space-6);
 }
 
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
+/* KPI tiles: global .stats-grid/.stat-card; smaller value size so long currency fits */
+.stats-grid .stat-value {
+  font-size: var(--text-2xl);
+  overflow-wrap: anywhere;
 }
 
 .stat-card {
-  background: white;
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  border-left: 4px solid #3b82f6;
+  min-width: 0;
 }
 
-.stat-label {
-  font-size: 0.875rem;
-  color: #64748b;
-  margin-bottom: 0.5rem;
-}
-
-.stat-value {
-  font-size: 1.875rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.badge {
-  padding: 0.25rem 0.75rem;
-  border-radius: 9999px;
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
-.badge.success {
-  background: #dcfce7;
-  color: #166534;
-}
-
-.badge.warning {
-  background: #fef3c7;
-  color: #92400e;
-}
-
-.badge.danger {
-  background: #fee2e2;
-  color: #991b1b;
-}
-
+/* Change indicators are semantic (up = success, down = danger) */
 .positive-change {
-  color: #16a34a;
-  font-weight: 600;
+  color: var(--color-success);
+  font-weight: var(--weight-semibold);
 }
 
 .negative-change {
-  color: #dc2626;
-  font-weight: 600;
+  color: var(--color-danger);
+  font-weight: var(--weight-semibold);
 }
 
-.loading {
-  text-align: center;
-  padding: 3rem;
-  color: #64748b;
-}
+@media (max-width: 480px) {
+  .card {
+    padding: var(--space-4);
+  }
 
-.error {
-  background: #fee2e2;
-  color: #991b1b;
-  padding: 1rem;
-  border-radius: 8px;
-  margin: 1rem 0;
+  .chart-container {
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
 }
 </style>

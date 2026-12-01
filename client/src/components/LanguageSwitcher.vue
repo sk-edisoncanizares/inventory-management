@@ -2,6 +2,8 @@
   <div class="language-switcher">
     <button
       class="language-button"
+      :title="localeName"
+      :aria-label="localeName"
       @click="toggleDropdown"
       @blur="handleBlur"
     >
@@ -93,28 +95,36 @@ const selectLanguage = (locale) => {
   position: relative;
 }
 
+/* Lives in the dark sidebar footer */
 .language-button {
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.875rem;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  gap: var(--space-3);
+  height: 40px;
+  padding: 0 var(--space-3);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background var(--transition), color var(--transition);
   font-family: inherit;
-  font-size: 0.875rem;
-  color: #334155;
+  font-size: var(--text-sm);
+  color: var(--sidebar-text);
 }
 
 .language-button:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
+  background: var(--sidebar-item-hover);
+  color: var(--sidebar-text-active);
+}
+
+.language-button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 .globe-icon {
-  color: #64748b;
+  color: inherit;
   flex-shrink: 0;
 }
 
@@ -123,25 +133,34 @@ const selectLanguage = (locale) => {
 }
 
 .chevron {
-  color: #64748b;
-  transition: transform 0.2s ease;
+  color: var(--sidebar-text-muted);
+  margin-left: auto;
+  transition: transform var(--transition);
   flex-shrink: 0;
 }
 
-.chevron-open {
+/* Menu opens upward, so the closed chevron points up and flips when open */
+.chevron {
   transform: rotate(180deg);
 }
 
+.chevron-open {
+  transform: none;
+}
+
+
 .dropdown-menu {
   position: absolute;
-  top: calc(100% + 0.5rem);
-  right: 0;
-  min-width: 160px;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  z-index: 1000;
+  /* Opens upward from the sidebar footer and may extend over the content area;
+     the sidebar has no overflow clipping so it stays visible. */
+  bottom: calc(100% + var(--space-2));
+  left: 0;
+  min-width: 180px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: 1;
   overflow: hidden;
 }
 
